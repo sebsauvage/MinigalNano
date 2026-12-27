@@ -124,7 +124,7 @@ if (is_writeable(".")) {
 	$last_rss_gen = file_get_contents($db_rss_timestamp);
 	$current_time = time();
 	// If the RSS generation is already launched, don't do a second generation at the same time
-	if (($current_time - $last_rss_gen) > $rss_refresh_interval && file_exists("rss.locker") == false) {
+	if (($current_time - intval($last_rss_gen)) > $rss_refresh_interval && file_exists("rss.locker") == false) {
 		file_put_contents("rss.locker", "");
 		file_put_contents($db_rss_timestamp, time());
 		// Load the list from files.
